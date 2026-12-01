@@ -40,6 +40,23 @@
         </snapshotRepository>
     </distributionManagement>
 
+    <!-- IoT Invent build: the so-pom21 parent binds the Sonatype central-publishing-maven-plugin as a build extension. Its lifecycle participant
+         empties the executions of maven-deploy-plugin and binds publish to the deploy phase, so nothing would reach distributionManagement (Nexus).
+         extensions=false keeps the participant from loading, so maven-deploy-plugin deploys to distributionManagement as usual.
+         skipPublishing is a second line of defence should the extension ever be switched back on. -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <extensions>false</extensions>
+                <configuration>
+                    <skipPublishing>true</skipPublishing>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
     <licenses>
         <license>
             <name>Apache License, Version 2.0</name>
