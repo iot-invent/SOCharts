@@ -12,13 +12,33 @@
 
     <groupId>org.vaadin.addons.so</groupId>
     <artifactId>so-charts</artifactId>
-    <version>6.0.1</version>
+    <version>6.1.0-iot-SNAPSHOT</version>
     <name>SO Charts</name>
     <description>Vaadin LitElement wrapper for ECharts</description>
 
     <properties>
+        <!-- IoT Invent build: the SOCharts release this fork is based on. The project version has its own base 6.1.0 (the echarts version shipped) plus the -iot qualifier -->
+        <so-charts.upstream.version>6.0.1</so-charts.upstream.version>
+        <!-- Newer than the 25.0.2 of the so-vaadinpom parent, which manages everything else by this property -->
+        <vaadin.version>25.3.7</vaadin.version>
+        <!-- Neither signing nor Maven Central publishing of the so-pom21 parent apply to the IoT Invent Nexus -->
+        <gpg.skip>true</gpg.skip>
         <so-helper-version>6.0.0</so-helper-version>
     </properties>
+
+    <!-- IoT Invent build: repo.releases and repo.snapshots come from the Maven settings of the Jenkins build -->
+    <distributionManagement>
+        <repository>
+            <id>nexus</id>
+            <name>Release Repository</name>
+            <url>${repo.releases}</url>
+        </repository>
+        <snapshotRepository>
+            <id>nexus</id>
+            <name>Snapshot</name>
+            <url>${repo.snapshots}</url>
+        </snapshotRepository>
+    </distributionManagement>
 
     <licenses>
         <license>
