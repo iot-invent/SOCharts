@@ -54,6 +54,18 @@
                     <skipPublishing>true</skipPublishing>
                 </configuration>
             </plugin>
+            <!-- IoT Invent build: the vaadin-maven-plugin:prepare-frontend execution of the so-vaadinpom parent writes META-INF/VAADIN/config/flow-build-info.json
+                 into target/classes with productionMode=false and the absolute path of the build workspace. In the jar it makes every dev-mode start of a
+                 consuming app (and its browserless tests) fail with "no access to folder". The 6.0.1 release has no such file. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>META-INF/VAADIN/config/flow-build-info.json</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 
